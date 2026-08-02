@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System | Teacher Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+</head>
+<body data-page="teacher-dashboard">
+  <main class="auth-card-wrap teacher-portal">
+    <section class="auth-card">
+      <div class="auth-mobile-brand" style="display:flex"><div class="brand-mark">S</div><strong>Student Management System</strong></div>
+      <p class="eyebrow">Teacher portal</p>
+      <h2 id="teacherWelcome">Welcome</h2>
+      <p class="auth-muted">You are signed in. Use this portal to access your teacher options.</p>
+      <div class="teacher-options">
+        <section class="teacher-attendance panel"><div class="panel-heading"><div>        <h2>Manage attendance</h2><p class="muted">Mark attendance for university and college students.</p></div><div class="attendance-filters"><select id="teacherClassFilter" class="filter-select" aria-label="Select class"><option>All classes</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select><input id="attendanceDate" class="filter-select" type="date" aria-label="Attendance date"></div></div><div class="table-container"><table class="student-table"><thead><tr><th>Student</th><th>Class</th><th>Status</th><th>Mark</th></tr></thead><tbody id="attendanceList"></tbody></table></div></section>
+        <section class="teacher-absent panel"><div class="panel-heading"><div><h2>Absent students</h2><p class="muted">Students marked absent for the selected date and class.</p></div></div><ul id="absentList" class="absent-list"></ul></section>
+        <form id="teacherRequestForm" class="teacher-action-form"><strong>New request</strong><input name="subject" placeholder="Request subject" required><textarea name="details" placeholder="Describe your request" required></textarea><button class="button button-primary" type="submit">Send request</button></form>
+        <form id="teacherReportForm" class="teacher-action-form"><strong>New report</strong><input name="title" placeholder="Report title" required><textarea name="details" placeholder="Describe your report" required></textarea><button class="button button-secondary" type="submit">Send report</button></form>
+      </div>
+      <button class="button button-secondary teacher-logout" type="button" data-action="logout">Log out</button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

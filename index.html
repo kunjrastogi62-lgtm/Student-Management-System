@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Studently premium student management dashboard">
+  <title>Studently | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="dashboard">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div><strong>Studently</strong><span>Management suite</span></div>
+      </div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <span class="nav-label">Workspace</span>
+        <a class="nav-link active" href="index.html"><span class="nav-icon">⌂</span> Dashboard</a>
+        <a class="nav-link" href="students.html"><span class="nav-icon">♙</span> Students</a>
+        <a class="nav-link" href="add-student.html"><span class="nav-icon">＋</span> Add student</a>
+        <a class="nav-link" href="teachers.html"><span class="nav-icon">♙</span> Teachers</a>
+        <a class="nav-link" href="requests.html"><span class="nav-icon">↗</span> Requests</a>
+        <a class="nav-link" href="reports.html"><span class="nav-icon">▤</span> Reports</a>
+        <span class="nav-label nav-label-spaced">Manage</span>
+        <a class="nav-link" href="settings.html"><span class="nav-icon">⚙</span> Settings</a>
+        <button class="nav-link" type="button" data-action="logout"><span class="nav-icon">⇥</span> Logout</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-tip"><span class="tip-icon">✦</span><div><strong>Keep it organized</strong><small>Small steps, big results.</small></div></div>
+        <button class="profile-mini" type="button" data-action="profile"><img class="avatar avatar-small" src="images/admin-avatar.svg" alt="Admin profile picture"><span><strong>Admin</strong><small>Administrator</small></span><span class="more-dot">•••</span></button>
+      </div>
+    </aside>
+    <div class="main-area">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong>Dashboard</strong></div>
+        <div class="topbar-actions">
+          <button class="icon-button notification-button" type="button" data-action="notifications" aria-label="Notifications">♢<i></i></button>
+          <div class="topbar-divider"></div>
+          <div class="topbar-date" id="todayDate">Today</div>
+        </div>
+      </header>
+      <main class="content">
+        <section class="welcome-row">
+          <div><p class="eyebrow" id="dashboardDate">Today</p><h1 id="dashboardWelcome">Welcome, Admin <span class="wave">✦</span></h1><p class="muted">Here’s what’s happening with your students today.</p></div>
+          <div class="page-actions"><a class="button button-primary" href="add-student.html"><span>＋</span> Add student</a><a class="button button-secondary" href="add-teacher.html" data-admin-only><span>＋</span> Add teacher</a></div>
+        </section>
+        <section class="stats-grid" aria-label="Student statistics">
+          <article class="stat-card stat-blue"><div class="stat-card-top"><span class="stat-icon">♙</span><span class="trend positive">↑ <b>12.5%</b></span></div><p>Total students</p><strong id="totalStudents">0</strong><small>Compared to last month</small></article>
+          <article class="stat-card stat-purple"><div class="stat-card-top"><span class="stat-icon">♂</span><span class="trend positive">↑ <b>4.8%</b></span></div><p>Male students</p><strong id="maleStudents">0</strong><small>Registered male students</small></article>
+          <article class="stat-card stat-orange"><div class="stat-card-top"><span class="stat-icon">♀</span><span class="trend positive">↑ <b>7.1%</b></span></div><p>Female students</p><strong id="femaleStudents">0</strong><small>Registered female students</small></article>
+          <article class="stat-card stat-green"><div class="stat-card-top"><span class="stat-icon">◷</span><span class="trend positive">↑ <b>4.6%</b></span></div><p>Recently added</p><strong id="newStudents">0</strong><small>Joined in the last 30 days</small></article>
+          <article class="stat-card stat-blue"><div class="stat-card-top"><span class="stat-icon">♙</span><span class="trend positive">● <b>Active</b></span></div><p>Total teachers</p><strong id="totalTeachers">0</strong><small>Registered faculty members</small></article>
+        </section>
+        <section class="dashboard-grid">
+          <article class="panel chart-panel"><div class="panel-heading"><div><h2>Student overview</h2><p class="muted">Enrollment growth over the last 6 months</p></div><select class="select-control" aria-label="Chart period"><option>Last 6 months</option><option>Last year</option></select></div><div class="chart-wrap"><div class="y-axis"><span>500</span><span>400</span><span>300</span><span>200</span><span>100</span><span>0</span></div><div class="chart"><div class="grid-lines"><i></i><i></i><i></i><i></i><i></i><i></i></div><svg viewBox="0 0 640 220" preserveAspectRatio="none" aria-label="Enrollment trend chart" role="img"><defs><linearGradient id="areaGradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#596bff" stop-opacity=".28"></stop><stop offset="100%" stop-color="#596bff" stop-opacity="0"></stop></linearGradient></defs><path class="chart-area" d="M0 173 C42 160 58 165 105 140 S165 155 210 118 S270 130 315 94 S365 110 420 75 S470 86 525 48 S585 61 640 22 V220 H0 Z"></path><path class="chart-line" d="M0 173 C42 160 58 165 105 140 S165 155 210 118 S270 130 315 94 S365 110 420 75 S470 86 525 48 S585 61 640 22"></path>          <circle id="chartMarker" cx="525" cy="48" r="5" tabindex="0" role="slider" aria-label="Enrollment chart position" aria-valuemin="0" aria-valuemax="640" aria-valuenow="525"></circle></svg><div class="x-axis"><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span></div></div></div></article>
+          <article class="panel quick-panel"><div class="panel-heading"><div><h2>Quick actions</h2><p class="muted">Common tasks at a glance</p></div></div><div class="quick-actions"><a href="add-student.html" class="quick-action"><span class="quick-icon quick-blue">＋</span><span><strong>Add a student</strong><small>Create a new student profile</small></span><b>›</b></a><a href="students.html" class="quick-action"><span class="quick-icon quick-purple">♙</span><span><strong>View all students</strong><small>Browse and manage records</small></span><b>›</b></a>          <a href="add-teacher.html" class="quick-action" data-admin-only><span class="quick-icon quick-green">＋</span><span><strong>Add a teacher</strong><small>Create teacher credentials</small></span><b>›</b></a><button class="quick-action" type="button" data-action="export"><span class="quick-icon quick-green">↓</span><span><strong>Export report</strong><small>Download student data as CSV</small></span><b>›</b></button></div></article>
+        </section>
+        <section class="panel recent-panel"><div class="panel-heading"><div><h2>Recently added students</h2><p class="muted">Your latest student records</p></div><a class="text-link" href="students.html">View all students <span>→</span></a></div><div class="table-container"><table class="student-table"><thead><tr><th>Student</th><th>Student ID</th>        <th>Education</th><th>Joined date</th><th>Status</th><th></th></tr></thead><tbody id="recentStudents"><tr><td colspan="6" class="empty-state">Loading student records...</td></tr></tbody></table></div></section>
+        <section class="teacher-tools" id="teacherTools"><section class="panel teacher-attendance"><div class="panel-heading"><div>        <h2>Manage attendance</h2><p class="muted">Mark attendance for university and college students.</p></div><div class="attendance-filters"><select id="teacherClassFilter" class="filter-select" aria-label="Select class"><option>All classes</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select><input id="attendanceDate" class="filter-select" type="date" aria-label="Attendance date"></div></div><div class="table-container"><table class="student-table"><thead><tr><th>Student</th><th>Class</th><th>Status</th><th>Mark</th></tr></thead><tbody id="attendanceList"></tbody></table></div><ul id="absentList" class="absent-list"></ul></section><section class="panel exam-panel"><div class="panel-heading"><div><h2>Add exam mark</h2><p class="muted">Save marks directly to a student profile.</p></div></div><form id="examMarkForm" class="teacher-action-form"><select id="examStudent" name="studentId" required></select><input name="exam" placeholder="Exam name" required><input name="subject" placeholder="Subject" required><input name="marks" type="number" min="0" required placeholder="Marks obtained"><input name="maxMarks" type="number" min="1" required placeholder="Maximum marks"><button class="button button-primary" type="submit">Save exam mark</button>        </form></section><section class="panel exam-panel"><div class="panel-heading"><div><h2>Assign homework</h2><p class="muted">Give homework to a class.</p></div></div><form id="homeworkForm" class="teacher-action-form"><input name="title" placeholder="Homework title" required><input name="subject" placeholder="Subject" required><select name="className" required><option value="">Select class</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select><input name="dueDate" type="date" required><textarea name="details" placeholder="Homework instructions" required></textarea><button class="button button-primary" type="submit">Assign homework</button></form></section></section>
+      </main>
+    </div>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
